@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Azhar Ali — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:#06070f;--bg2:#0a0b18;--card:#0f1020;--border:rgba(255,255,255,.07);
+    --cyan:#00ffe0;--violet:#a855f7;--pink:#f472b6;--gold:#fbbf24;--green:#4ade80;
+    --white:#eef0ff;--muted:#6b6b8a;
+    --fh:'Syne',sans-serif;--fb:'DM Sans',sans-serif;--fm:'Space Mono',monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--white);font-family:var(--fb);font-size:16px;line-height:1.6;overflow-x:hidden;cursor:none}
+  #cur{position:fixed;width:10px;height:10px;background:var(--cyan);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:background .2s,transform .12s}
+  #cur-r{position:fixed;width:34px;height:34px;border:1.5px solid var(--cyan);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5;transition:width .2s,height .2s,border-color .2s}
+  body::before{content:'';position:fixed;inset:0;z-index:0;opacity:.22;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E")}
+  ::-webkit-scrollbar{width:3px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--violet);border-radius:3px}
+
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 4rem;background:rgba(6,7,15,.78);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);animation:slideDown .8s ease both}
+  @keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:none}}
+  .logo{font-family:var(--fh);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;background:linear-gradient(135deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .nav-links{display:flex;gap:2rem;list-style:none}
+  .nav-links a{font-family:var(--fm);font-size:.7rem;color:var(--muted);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;position:relative}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--cyan);transform:scaleX(0);transition:transform .25s}
+  .nav-links a:hover{color:var(--cyan)}.nav-links a:hover::after{transform:scaleX(1)}
+
+  #hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4rem;padding:10rem 4rem 6rem;position:relative;overflow:hidden}
+  .blob{position:absolute;border-radius:50%;filter:blur(130px);z-index:0;pointer-events:none}
+  .b1{width:520px;height:520px;background:rgba(168,85,247,.15);top:-80px;right:-60px;animation:fb 9s ease-in-out infinite}
+  .b2{width:400px;height:400px;background:rgba(0,255,224,.1);bottom:40px;left:-80px;animation:fb 12s ease-in-out infinite reverse}
+  .b3{width:280px;height:280px;background:rgba(244,114,182,.08);top:45%;left:44%;animation:fb 10s ease-in-out 2s infinite}
+  @keyframes fb{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(18px,-26px) scale(1.04)}66%{transform:translate(-12px,18px) scale(.97)}}
+
+  .hero-l{position:relative;z-index:1}
+  .htag{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--fm);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);border:1px solid rgba(0,255,224,.25);background:rgba(0,255,224,.06);padding:.4rem .9rem;border-radius:100px;margin-bottom:1.5rem;animation:fadeUp .8s .3s both}
+  .htag::before{content:'';width:6px;height:6px;background:var(--cyan);border-radius:50%;animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.6)}}
+  h1.hname{font-family:var(--fh);font-size:clamp(2.8rem,5.5vw,5.2rem);font-weight:800;line-height:1.02;letter-spacing:-.03em;animation:fadeUp .8s .5s both}
+  h1.hname .grad{background:linear-gradient(90deg,var(--cyan) 0%,var(--violet) 50%,var(--pink) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200%;animation:shimmer 4s linear infinite}
+  @keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+  .hrole{margin-top:.9rem;font-size:1.05rem;color:var(--muted);font-weight:300;animation:fadeUp .8s .7s both}
+  .hrole span{color:var(--white);font-weight:600}
+  .hloc{margin-top:.5rem;font-family:var(--fm);font-size:.72rem;color:var(--muted);letter-spacing:.06em;animation:fadeUp .8s .8s both}
+  .hdesc{margin-top:1.3rem;font-size:.93rem;color:rgba(238,240,255,.6);max-width:500px;line-height:1.85;animation:fadeUp .8s .9s both}
+  .hctas{margin-top:2.2rem;display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s 1.1s both}
+  .btn-p{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#06070f;font-family:var(--fh);font-weight:700;padding:.85rem 2rem;border-radius:8px;border:none;text-decoration:none;font-size:.88rem;letter-spacing:.02em;transition:transform .2s,box-shadow .2s;cursor:none;box-shadow:0 0 28px rgba(0,255,224,.2)}
+  .btn-p:hover{transform:translateY(-3px);box-shadow:0 10px 40px rgba(0,255,224,.35)}
+  .btn-s{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--white);padding:.85rem 2rem;border-radius:8px;border:1px solid var(--border);text-decoration:none;font-size:.88rem;font-family:var(--fh);font-weight:600;transition:border-color .2s,color .2s,background .2s;cursor:none}
+  .btn-s:hover{border-color:var(--violet);color:var(--violet);background:rgba(168,85,247,.07)}
+  .hstats{margin-top:2.8rem;display:flex;gap:2.5rem;animation:fadeUp .8s 1.3s both}
+  .snum{font-family:var(--fh);font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--gold),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .slbl{font-size:.72rem;color:var(--muted);letter-spacing:.05em;margin-top:.1rem}
+
+  .hero-r{position:relative;z-index:1;display:flex;justify-content:center;animation:fadeUp .8s .6s both}
+  .av-ring{position:relative;width:300px;height:300px}
+  .av-ring::before{content:'';position:absolute;inset:-3px;border-radius:50%;background:conic-gradient(var(--cyan),var(--violet),var(--pink),var(--gold),var(--cyan));animation:spin 5s linear infinite;z-index:0}
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .av-inner{position:absolute;inset:5px;border-radius:50%;background:linear-gradient(135deg,#12122a,#1a1040);z-index:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem}
+  .av-init{font-family:var(--fh);font-size:4.5rem;font-weight:800;background:linear-gradient(135deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .av-sub{font-family:var(--fm);font-size:.58rem;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+  .badge{position:absolute;background:rgba(15,16,32,.92);border:1px solid var(--border);border-radius:12px;padding:.55rem 1rem;font-size:.75rem;backdrop-filter:blur(12px);z-index:2;display:flex;align-items:center;gap:.5rem;box-shadow:0 8px 30px rgba(0,0,0,.5);white-space:nowrap}
+  .bd1{top:10px;right:-35px;animation:fb2 4s ease-in-out infinite}
+  .bd2{bottom:20px;left:-45px;animation:fb2 5s ease-in-out 2s infinite}
+  .bd3{top:48%;right:-55px;animation:fb3 4.5s ease-in-out 1s infinite}
+  @keyframes fb2{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes fb3{0%,100%{transform:translateY(-50%)}50%{transform:translateY(calc(-50% - 8px))}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+
+  section{padding:7rem 4rem;position:relative}
+  .slabel{font-family:var(--fm);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan);margin-bottom:.8rem;display:flex;align-items:center;gap:.7rem}
+  .slabel::before{content:'';width:26px;height:1px;background:var(--cyan)}
+  h2.stitle{font-family:var(--fh);font-size:clamp(1.9rem,3.5vw,2.9rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:3.5rem}
+  h2.stitle em{font-style:normal;background:linear-gradient(90deg,var(--violet),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+  #about{background:var(--bg2)}
+  .agrid{display:grid;grid-template-columns:1.1fr .9fr;gap:5rem;align-items:start}
+  .atext p{color:rgba(238,240,255,.65);line-height:1.9;margin-bottom:1.1rem;font-size:.94rem}
+  .atext p strong{color:var(--white);font-weight:500}
+  .achips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+  .chip{font-family:var(--fm);font-size:.67rem;letter-spacing:.06em;padding:.32rem .75rem;border-radius:100px;border:1px solid rgba(0,255,224,.2);background:rgba(0,255,224,.06);color:var(--cyan)}
+  .ilist{display:flex;flex-direction:column;gap:1rem}
+  .irow{display:flex;align-items:center;gap:1rem;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.3rem;transition:border-color .25s,transform .25s}
+  .irow:hover{border-color:rgba(0,255,224,.25);transform:translateX(5px)}
+  .iico{font-size:1.2rem;flex-shrink:0}
+  .ilbl{font-family:var(--fm);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  .ival{font-size:.87rem;font-weight:500;color:var(--white)}
+  .ival a{color:var(--cyan);text-decoration:none}
+
+  .tl{position:relative;padding-left:1.8rem}
+  .tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--cyan),var(--violet),var(--pink),transparent);border-radius:2px}
+  .tli{position:relative;margin-bottom:2.8rem;padding-left:2rem;opacity:0;transform:translateX(-18px);transition:opacity .55s,transform .55s}
+  .tli.visible{opacity:1;transform:none}
+  .tldot{position:absolute;left:-2.4rem;top:7px;width:13px;height:13px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 14px rgba(0,255,224,.5)}
+  .tlp{font-family:var(--fm);font-size:.67rem;letter-spacing:.1em;color:var(--cyan);text-transform:uppercase;margin-bottom:.3rem}
+  .tlt{font-family:var(--fh);font-size:1.1rem;font-weight:700;margin-bottom:.2rem}
+  .tlco{font-size:.84rem;color:var(--violet);font-weight:500;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+  .tlloc{font-family:var(--fm);font-size:.64rem;color:var(--muted);letter-spacing:.06em;margin-bottom:.7rem}
+  .tldesc{color:rgba(238,240,255,.6);font-size:.87rem;line-height:1.8}
+  .tldesc ul{padding-left:1.2rem}.tldesc li{margin-bottom:.4rem}
+  .ttags{margin-top:.9rem;display:flex;flex-wrap:wrap;gap:.45rem}
+  .tag{font-family:var(--fm);font-size:.64rem;letter-spacing:.05em;padding:.27rem .62rem;border-radius:100px;border:1px solid var(--border);color:var(--muted);transition:border-color .2s,color .2s}
+  .tag:hover{border-color:var(--cyan);color:var(--cyan)}
+
+  #skills{background:var(--bg2)}
+  .skgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.4rem}
+  .skcard{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.7rem;opacity:0;transform:translateY(18px);transition:opacity .5s,transform .5s,border-color .25s,box-shadow .25s}
+  .skcard.visible{opacity:1;transform:none}
+  .skcard:hover{border-color:rgba(168,85,247,.35);box-shadow:0 8px 36px rgba(168,85,247,.1)}
+  .skcat{font-family:var(--fm);font-size:.67rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+  .skcat::before{content:'';width:18px;height:1px;background:currentColor}
+  .skpills{display:flex;flex-wrap:wrap;gap:.45rem}
+  .pill{font-size:.77rem;font-weight:500;padding:.3rem .78rem;border-radius:100px;border:1px solid transparent;transition:transform .15s;cursor:default}
+  .pill:hover{transform:scale(1.07)}
+  .pc{background:rgba(0,255,224,.08);border-color:rgba(0,255,224,.2);color:var(--cyan)}
+  .pv{background:rgba(168,85,247,.08);border-color:rgba(168,85,247,.2);color:var(--violet)}
+  .pp{background:rgba(244,114,182,.08);border-color:rgba(244,114,182,.2);color:var(--pink)}
+  .pg{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.2);color:var(--gold)}
+  .pgr{background:rgba(74,222,128,.08);border-color:rgba(74,222,128,.2);color:var(--green)}
+
+  .pjgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.8rem}
+  .pjcard{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s}
+  .pjcard.visible{opacity:1;transform:none}
+  .pjcard:hover{transform:translateY(-5px) !important;border-color:rgba(0,255,224,.18);box-shadow:0 20px 55px rgba(0,0,0,.5)}
+  .pjthumb{height:155px;display:flex;align-items:center;justify-content:center;font-size:3.2rem}
+  .pjbody{padding:1.5rem}
+  .pjbody h3{font-family:var(--fh);font-size:1rem;font-weight:700;margin-bottom:.45rem}
+  .pjbody p{font-size:.82rem;color:rgba(238,240,255,.5);line-height:1.72;margin-bottom:1rem}
+  .pjlnk{font-family:var(--fm);font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:gap .2s}
+  .pjlnk:hover{gap:.7rem}
+
+  #education{background:var(--bg2)}
+  .edugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:1.6rem}
+  .educard{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2rem;transition:transform .25s,border-color .25s;position:relative;overflow:hidden}
+  .educard::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(168,85,247,.07),transparent 70%);pointer-events:none}
+  .educard:hover{transform:translateY(-4px);border-color:rgba(168,85,247,.3)}
+  .edudeg{font-family:var(--fh);font-size:.97rem;font-weight:700;margin-bottom:.3rem}
+  .edusch{color:var(--violet);font-size:.85rem;font-weight:500;margin-bottom:.2rem}
+  .eduyr{font-family:var(--fm);font-size:.66rem;color:var(--muted);letter-spacing:.08em}
+  .edunote{margin-top:.8rem;font-size:.8rem;color:rgba(238,240,255,.45);line-height:1.65}
+
+  #contact{text-align:center}
+  .ctwrap{max-width:680px;margin:0 auto}
+  .ctlead{color:rgba(238,240,255,.55);font-size:.94rem;margin-bottom:2.8rem;line-height:1.85}
+  .ctcards{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-bottom:2.8rem}
+  .cc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.6rem;display:flex;align-items:center;gap:.7rem;text-decoration:none;color:var(--white);transition:transform .2s,border-color .2s,box-shadow .2s}
+  .cc:hover{transform:translateY(-3px);border-color:rgba(0,255,224,.28);box-shadow:0 8px 28px rgba(0,255,224,.1)}
+  .cc .ico{font-size:1.2rem}
+  .cc span{font-size:.85rem;font-weight:500}
+
+  footer{border-top:1px solid var(--border);padding:1.8rem 4rem;display:flex;align-items:center;justify-content:space-between;font-size:.74rem;color:var(--muted);font-family:var(--fm)}
+  .flogo{background:linear-gradient(135deg,var(--cyan),var(--violet));-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;font-family:var(--fh);font-size:.95rem}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+  .reveal.visible{opacity:1;transform:none}
+
+  @media(max-width:900px){
+    nav{padding:1rem 1.5rem}.nav-links{gap:1rem}
+    #hero{grid-template-columns:1fr;padding:8rem 1.5rem 4rem;text-align:center}
+    .hero-r{display:none}
+    .hdesc,.hctas,.hstats{justify-content:center}
+    .hdesc{margin:1.3rem auto 0}
+    section{padding:5rem 1.5rem}
+    .agrid{grid-template-columns:1fr;gap:2.5rem}
+    footer{flex-direction:column;gap:.5rem;text-align:center;padding:1.5rem}
+  }
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-r"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">AA.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="hero-l">
+    <div class="htag">Open to Opportunities</div>
+    <h1 class="hname">Azhar<br><span class="grad">Ali.</span></h1>
+    <p class="hrole"><span>Data Analyst</span> — Expert in Excel, Power BI &amp; SQL</p>
+    <p class="hloc">📍 Islamabad, Pakistan</p>
+    <p class="hdesc">Detail-oriented analytical professional transforming raw data into actionable insights for risk mitigation, strategic decision-making, and efficient program delivery across finance, humanitarian, and corporate sectors.</p>
+    <div class="hctas">
+      <a href="#contact" class="btn-p">Get In Touch →</a>
+      <a href="#experience" class="btn-s">View Experience</a>
+    </div>
+    <div class="hstats">
+      <div><div class="snum">3+</div><div class="slbl">Years Experience</div></div>
+      <div><div class="snum">5</div><div class="slbl">Roles Held</div></div>
+      <div><div class="snum">1500+</div><div class="slbl">Clients Screened</div></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="av-ring">
+      <div class="av-inner">
+        <span class="av-init">AA</span>
+        <span class="av-sub">Data Analyst</span>
+      </div>
+      <div class="badge bd1"><span>🟢</span> Available Now</div>
+      <div class="badge bd2"><span>📊</span> Power BI Expert</div>
+      <div class="badge bd3"><span>☁️</span> Azure Skilled</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="slabel">Who I Am</div>
+  <h2 class="stitle">About <em>Me</em></h2>
+  <div class="agrid">
+    <div class="atext reveal">
+      <p>Hi! I'm <strong>Azhar Ali</strong>, a Data Analyst based in Islamabad, Pakistan. I'm a detail-oriented and analytical professional with a proven track record in leveraging data to drive due diligence, financial recovery, and humanitarian impact.</p>
+      <p>I'm proficient in the full data analysis lifecycle — from extraction and manipulation using <strong>SQL, Python, and Advanced Excel</strong> to visualization and reporting with <strong>Power BI</strong>. I manage complex datasets within cloud platforms like <strong>Microsoft Azure</strong> and agile environments using <strong>Jira</strong>.</p>
+      <p>My unique background spans corporate investigations, fintech, humanitarian NGOs, and community mobilization — giving me a rare ability to combine strong technical expertise with real field experience to generate insights that create genuine impact.</p>
+      <div class="achips">
+        <span class="chip">Power BI</span><span class="chip">Advanced Excel</span><span class="chip">SQL</span>
+        <span class="chip">Python</span><span class="chip">Microsoft Azure</span><span class="chip">Jira</span><span class="chip">Figma</span>
+      </div>
+    </div>
+    <div class="ilist reveal">
+      <div class="irow"><span class="iico">📍</span><div><div class="ilbl">Location</div><div class="ival">Islamabad, Pakistan</div></div></div>
+      <div class="irow"><span class="iico">📱</span><div><div class="ilbl">Phone</div><div class="ival">+92 314 9279611</div></div></div>
+      <div class="irow"><span class="iico">✉️</span><div><div class="ilbl">Email</div><div class="ival"><a href="mailto:azharali1280@gmail.com">azharali1280@gmail.com</a></div></div></div>
+      <div class="irow"><span class="iico">💼</span><div><div class="ilbl">LinkedIn</div><div class="ival"><a href="https://www.linkedin.com/in/azharali-734668182" target="_blank">azharali-734668182</a></div></div></div>
+      <div class="irow"><span class="iico">🌐</span><div><div class="ilbl">Languages</div><div class="ival">Urdu (Native) · English (Professional)</div></div></div>
+      <div class="irow"><span class="iico">🎓</span><div><div class="ilbl">Education</div><div class="ival">BS Computer Science — Gomal University</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="slabel">Career Path</div>
+  <h2 class="stitle">Work <em>Experience</em></h2>
+  <div class="tl">
+
+    <div class="tli">
+      <div class="tldot" style="border-color:var(--cyan);box-shadow:0 0 14px rgba(0,255,224,.5)"></div>
+      <div class="tlp">Jan 2026 — Present · 4 months</div>
+      <div class="tlt">Data Analysis Recon &amp; Settlement Officer</div>
+      <div class="tlco">🏦 U Microfinance Bank Limited</div>
+      <div class="tlloc">📍 Islamabad, Pakistan</div>
+      <div class="tldesc">Responsible for reconciliation and settlement of financial data, ensuring accuracy and integrity across banking transactions. Applying advanced data analysis techniques to identify discrepancies and drive operational efficiency in a fast-paced fintech environment.</div>
+      <div class="ttags"><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">Financial Analysis</span><span class="tag">Reconciliation</span></div>
+    </div>
+
+    <div class="tli">
+      <div class="tldot" style="border-color:var(--violet);box-shadow:0 0 14px rgba(168,85,247,.5)"></div>
+      <div class="tlp" style="color:var(--violet)">Jun 2025 — Jan 2026 · 8 months</div>
+      <div class="tlt">Excel Expert</div>
+      <div class="tlco" style="color:var(--violet)">🔍 Corporate Research and Investigations</div>
+      <div class="tlloc">📍 Islamabad, Pakistan</div>
+      <div class="tldesc">
+        <ul>
+          <li>Conducted comprehensive background checks and due diligence for a global client portfolio, analyzing data from Pakistani and international sources (Dubai, Saudi Arabia, London).</li>
+          <li>Managed the end-to-end screening process for <strong style="color:var(--white)">1,500+ clients</strong>, ensuring accurate verification of criminal, employment, and financial histories.</li>
+          <li>Utilized proprietary case management software to track, update, and maintain real-time integrity of all screening cases.</li>
+          <li>Prepared and delivered confidential investigative reports enabling data-driven hiring and partnership decisions.</li>
+        </ul>
+      </div>
+      <div class="ttags"><span class="tag">Advanced Excel</span><span class="tag">Due Diligence</span><span class="tag">Data Verification</span><span class="tag">Report Writing</span><span class="tag">Investigation</span></div>
+    </div>
+
+    <div class="tli">
+      <div class="tldot" style="border-color:var(--pink);box-shadow:0 0 14px rgba(244,114,182,.5)"></div>
+      <div class="tlp" style="color:var(--pink)">Apr 2025 — Jun 2025 · 3 months</div>
+      <div class="tlt">Junior Data Analyst</div>
+      <div class="tlco" style="color:var(--pink)">☁️ CLOUD DATA LLC</div>
+      <div class="tlloc">📍 Islamabad, Pakistan</div>
+      <div class="tldesc">
+        <ul>
+          <li>Analyzed and processed delinquent account data from local and international bank portfolios to prioritize loan recovery efforts.</li>
+          <li>Validated and managed large datasets of debtor information to ensure accuracy before initiating recovery workflows.</li>
+          <li>Generated daily performance reports on recovery rates and portfolio status for internal management and client banks.</li>
+          <li>Segmented debtor portfolios based on risk and value, enabling the recovery team to efficiently target high-priority accounts.</li>
+        </ul>
+      </div>
+      <div class="ttags"><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">Data Validation</span><span class="tag">Portfolio Analysis</span><span class="tag">Reporting</span></div>
+    </div>
+
+    <div class="tli">
+      <div class="tldot" style="border-color:var(--gold);box-shadow:0 0 14px rgba(251,191,36,.5)"></div>
+      <div class="tlp" style="color:var(--gold)">Dec 2024 — Apr 2025 · 5 months</div>
+      <div class="tlt">Data Management Assistant</div>
+      <div class="tlco" style="color:var(--gold)">🤲 Muslim Hands</div>
+      <div class="tlloc">📍 Dera Ismail Khan, Khyber Pakhtunkhwa</div>
+      <div class="tldesc">
+        <ul>
+          <li>Managed and updated the central beneficiary database ensuring accurate data entry and integrity for thousands of aid recipients.</li>
+          <li>Processed and verified donor information and financial contributions within the organization's donor management system.</li>
+          <li>Compiled field data and prepared reports to support efficient monitoring and distribution of aid resources.</li>
+          <li>Conducted regular data quality checks to maintain compliance with organizational and international reporting standards.</li>
+        </ul>
+      </div>
+      <div class="ttags"><span class="tag">Database Management</span><span class="tag">Data Quality</span><span class="tag">Excel</span><span class="tag">Compliance Reporting</span></div>
+    </div>
+
+    <div class="tli">
+      <div class="tldot" style="border-color:var(--green);box-shadow:0 0 14px rgba(74,222,128,.5)"></div>
+      <div class="tlp" style="color:var(--green)">Aug 2023 — Jul 2024 · 1 year</div>
+      <div class="tlt">Community Mobilizer</div>
+      <div class="tlco" style="color:var(--green)">🌍 Islamic Relief Pakistan</div>
+      <div class="tlloc">📍 Islamabad, Pakistan</div>
+      <div class="tldesc">
+        <ul>
+          <li>Conducted field surveys and needs assessments to collect baseline data for humanitarian project planning and launch.</li>
+          <li>Mobilized community participation and registered beneficiaries, serving as the primary link between the community and organizational data systems.</li>
+          <li>Collected and reported quantitative and qualitative data from project activities for impact assessment and reporting.</li>
+          <li>Facilitated meetings with community leaders to gather feedback ensuring programs remained responsive to local needs.</li>
+        </ul>
+      </div>
+      <div class="ttags"><span class="tag">Field Data Collection</span><span class="tag">Survey Design</span><span class="tag">Community Engagement</span><span class="tag">Impact Assessment</span></div>
+    </div>
+
+    <div class="tli">
+      <div class="tldot" style="border-color:var(--muted)"></div>
+      <div class="tlp" style="color:var(--muted)">Feb 2023 — Jul 2023 · 6 months</div>
+      <div class="tlt">Intern</div>
+      <div class="tlco" style="color:var(--muted)">🌍 Islamic Relief Pakistan</div>
+      <div class="tlloc">📍 Dera Ismail Khan, Khyber Pakhtunkhwa</div>
+      <div class="tldesc">Assisted field teams with data collection, community outreach, and reporting. Gained foundational experience in humanitarian data workflows and program delivery.</div>
+      <div class="ttags"><span class="tag">Data Entry</span><span class="tag">Field Work</span><span class="tag">Reporting</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="slabel">Expertise</div>
+  <h2 class="stitle">Technical <em>Skills</em></h2>
+  <div class="skgrid">
+    <div class="skcard">
+      <div class="skcat">Data Analysis &amp; BI</div>
+      <div class="skpills">
+        <span class="pill pc">Power BI</span><span class="pill pc">Advanced Excel</span>
+        <span class="pill pc">Pivot Tables</span><span class="pill pc">DAX</span>
+        <span class="pill pc">Data Visualization</span><span class="pill pc">KPI Dashboards</span>
+      </div>
+    </div>
+    <div class="skcard">
+      <div class="skcat">Database &amp; Query</div>
+      <div class="skpills">
+        <span class="pill pv">SQL</span><span class="pill pv">MySQL</span>
+        <span class="pill pv">Data Extraction</span><span class="pill pv">Data Manipulation</span>
+        <span class="pill pv">Query Optimization</span>
+      </div>
+    </div>
+    <div class="skcard">
+      <div class="skcat">Programming &amp; Analysis</div>
+      <div class="skpills">
+        <span class="pill pp">Python</span><span class="pill pp">Pandas</span>
+        <span class="pill pp">NumPy</span><span class="pill pp">Jupyter Notebook</span>
+        <span class="pill pp">Data Cleaning</span>
+      </div>
+    </div>
+    <div class="skcard">
+      <div class="skcat">Cloud &amp; Platforms</div>
+      <div class="skpills">
+        <span class="pill pg">Microsoft Azure</span><span class="pill pg">Azure Data Services</span>
+        <span class="pill pg">Cloud Data Management</span>
+      </div>
+    </div>
+    <div class="skcard">
+      <div class="skcat">Tools &amp; Project Management</div>
+      <div class="skpills">
+        <span class="pill pgr">Jira</span><span class="pill pgr">Figma</span>
+        <span class="pill pgr">Agile / Scrum</span><span class="pill pgr">MS Office Suite</span>
+        <span class="pill pgr">Case Management Systems</span>
+      </div>
+    </div>
+    <div class="skcard">
+      <div class="skcat">Domain Expertise</div>
+      <div class="skpills">
+        <span class="pill pc">Due Diligence</span><span class="pill pv">Financial Reconciliation</span>
+        <span class="pill pp">Loan Recovery</span><span class="pill pg">Humanitarian Data</span>
+        <span class="pill pgr">Risk Assessment</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="slabel">Portfolio</div>
+  <h2 class="stitle">Featured <em>Projects</em></h2>
+  <div class="pjgrid">
+    <div class="pjcard">
+      <div class="pjthumb" style="background:linear-gradient(135deg,#0a1628,#102040)">📊</div>
+      <div class="pjbody">
+        <div class="ttags" style="margin-bottom:.8rem"><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">DAX</span></div>
+        <h3>Loan Recovery Analytics Dashboard</h3>
+        <p>Interactive Power BI dashboard tracking delinquent portfolio performance, recovery rates, and risk segmentation across international bank portfolios at CLOUD DATA LLC.</p>
+        <a href="#" class="pjlnk">View Project →</a>
+      </div>
+    </div>
+    <div class="pjcard">
+      <div class="pjthumb" style="background:linear-gradient(135deg,#1a0533,#2d1060)">🔍</div>
+      <div class="pjbody">
+        <div class="ttags" style="margin-bottom:.8rem"><span class="tag">Excel</span><span class="tag">Data Analysis</span><span class="tag">Due Diligence</span></div>
+        <h3>Global Client Screening System</h3>
+        <p>End-to-end screening workflow for 1,500+ clients covering criminal, employment &amp; financial verification across Pakistan, Dubai, Saudi Arabia, and London.</p>
+        <a href="#" class="pjlnk">View Project →</a>
+      </div>
+    </div>
+    <div class="pjcard">
+      <div class="pjthumb" style="background:linear-gradient(135deg,#001a14,#003328)">🤲</div>
+      <div class="pjbody">
+        <div class="ttags" style="margin-bottom:.8rem"><span class="tag">Excel</span><span class="tag">Database</span><span class="tag">Compliance</span></div>
+        <h3>NGO Beneficiary Management Database</h3>
+        <p>Centralized database for tracking thousands of aid recipients, donor contributions, and compliance reporting for Muslim Hands across D.I. Khan district.</p>
+        <a href="#" class="pjlnk">View Project →</a>
+      </div>
+    </div>
+    <div class="pjcard">
+      <div class="pjthumb" style="background:linear-gradient(135deg,#150a00,#2e1800)">⚡</div>
+      <div class="pjbody">
+        <div class="ttags" style="margin-bottom:.8rem"><span class="tag">Power BI</span><span class="tag">Azure</span><span class="tag">Excel</span></div>
+        <h3>Bank Reconciliation &amp; Settlement Reports</h3>
+        <p>Automated reconciliation reports for U Microfinance Bank identifying transaction discrepancies and streamlining settlement processes with real-time monitoring.</p>
+        <a href="#" class="pjlnk">View Project →</a>
+      </div>
+    </div>
+    <div class="pjcard">
+      <div class="pjthumb" style="background:linear-gradient(135deg,#0a0020,#180040)">🌍</div>
+      <div class="pjbody">
+        <div class="ttags" style="margin-bottom:.8rem"><span class="tag">Python</span><span class="tag">Survey Analysis</span><span class="tag">Excel</span></div>
+        <h3>Humanitarian Field Survey Analysis</h3>
+        <p>Quantitative and qualitative analysis of community needs assessment surveys for Islamic Relief Pakistan's humanitarian project planning and impact measurement.</p>
+        <a href="#" class="pjlnk">View Project →</a>
+      </div>
+    </div>
+    <div class="pjcard">
+      <div class="pjthumb" style="background:linear-gradient(135deg,#001520,#003040)">🏦</div>
+      <div class="pjbody">
+        <div class="ttags" style="margin-bottom:.8rem"><span class="tag">SQL</span><span class="tag">Python</span><span class="tag">Power BI</span></div>
+        <h3>Financial Portfolio Risk Segmentation</h3>
+        <p>Risk-based segmentation of debtor portfolios using scoring models to enable targeted recovery strategies and improve collection efficiency for banking clients.</p>
+        <a href="#" class="pjlnk">View Project →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="slabel">Academic Background</div>
+  <h2 class="stitle">My <em>Education</em></h2>
+  <div class="edugrid">
+    <div class="educard reveal">
+      <div style="font-size:2rem;margin-bottom:1rem">🎓</div>
+      <div class="edudeg">Bachelor of Science — Computer Science</div>
+      <div class="edusch">Gomal University</div>
+      <div class="eduyr">2018 — 2022</div>
+      <div class="edunote">Strong foundation in data structures, algorithms, software engineering, databases, and programming — the bedrock of a solid analytical and technical skill set.</div>
+    </div>
+    <div class="educard reveal">
+      <div style="font-size:2rem;margin-bottom:1rem">☁️</div>
+      <div class="edudeg">Microsoft Azure</div>
+      <div class="edusch">Cloud Data Management</div>
+      <div class="eduyr">Professional Skill</div>
+      <div class="edunote">Experienced in managing and analyzing complex datasets within Azure cloud platforms, supporting data pipelines and scalable analytics workflows.</div>
+    </div>
+    <div class="educard reveal">
+      <div style="font-size:2rem;margin-bottom:1rem">📐</div>
+      <div class="edudeg">Figma Design Prototyping</div>
+      <div class="edusch">UI/UX &amp; Data Visualization</div>
+      <div class="eduyr">Professional Skill</div>
+      <div class="edunote">Proficient in Figma for designing data visualization layouts, dashboard wireframes, and report prototypes for stakeholder presentations.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="slabel" style="justify-content:center">Get In Touch</div>
+  <h2 class="stitle" style="text-align:center">Let's <em>Connect</em></h2>
+  <div class="ctwrap">
+    <p class="ctlead reveal">Looking for a detail-oriented Data Analyst who transforms complex datasets into clear, actionable insights? I'm currently open to new opportunities in data analytics, BI, and financial analysis. Let's talk!</p>
+    <div class="ctcards reveal">
+      <a href="mailto:azharali1280@gmail.com" class="cc"><span class="ico">✉️</span><span>azharali1280@gmail.com</span></a>
+      <a href="tel:+923149279611" class="cc"><span class="ico">📱</span><span>+92 314 9279611</span></a>
+      <a href="https://www.linkedin.com/in/azharali-734668182" target="_blank" class="cc"><span class="ico">💼</span><span>LinkedIn Profile</span></a>
+      <a href="#" class="cc"><span class="ico">📍</span><span>Islamabad, Pakistan</span></a>
+    </div>
+    <div class="reveal">
+      <a href="mailto:azharali1280@gmail.com" class="btn-p" style="margin:0 auto;display:inline-flex;font-size:.95rem;padding:.95rem 2.5rem;">Say Hello 👋</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="flogo">Azhar Ali.</span>
+  <span>Data Analyst · Islamabad, Pakistan · © 2025</span>
+  <span>azharali1280@gmail.com</span>
+</footer>
+
+<script>
+  const cur=document.getElementById('cur'),ring=document.getElementById('cur-r');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{ mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'; });
+  (function anim(){ rx+=(mx-rx)*.11;ry+=(my-ry)*.11;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim); })();
+  document.querySelectorAll('a,button,.pill,.irow').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ cur.style.transform='translate(-50%,-50%) scale(2.2)';cur.style.background='var(--violet)';ring.style.width='52px';ring.style.height='52px';ring.style.borderColor='var(--violet)'; });
+    el.addEventListener('mouseleave',()=>{ cur.style.transform='translate(-50%,-50%) scale(1)';cur.style.background='var(--cyan)';ring.style.width='34px';ring.style.height='34px';ring.style.borderColor='var(--cyan)'; });
+  });
+
+  const io=new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);} }); },{threshold:.1});
+  document.querySelectorAll('.reveal,.tli,.skcard,.pjcard').forEach((el,i)=>{
+    if(el.classList.contains('tli')) el.style.transitionDelay=(i*.1)+'s';
+    if(el.classList.contains('skcard')) el.style.transitionDelay=(i*.07)+'s';
+    if(el.classList.contains('pjcard')) el.style.transitionDelay=(i*.08)+'s';
+    io.observe(el);
+  });
+
+  const secs=document.querySelectorAll('section[id]'),nls=document.querySelectorAll('.nav-links a');
+  secs.forEach(s=>new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting){nls.forEach(l=>l.style.color='');const l=document.querySelector(`.nav-links a[href="#${e.target.id}"]`);if(l)l.style.color='var(--cyan)';} }); },{threshold:.35}).observe(s));
+
+  document.querySelectorAll('.snum').forEach(el=>{
+    const raw=el.textContent.trim(),num=parseInt(raw.replace(/\D/g,'')),suf=raw.replace(/[\d]/g,'');
+    if(!isNaN(num)){
+      const ob=new IntersectionObserver(entries=>{ if(entries[0].isIntersecting){ let v=0;const step=Math.max(1,Math.ceil(num/40));const iv=setInterval(()=>{v=Math.min(v+step,num);el.textContent=v+suf;if(v>=num)clearInterval(iv);},32);ob.unobserve(el); } });
+      ob.observe(el);
+    }
+  });
+</script>
+</body>
+</html>
