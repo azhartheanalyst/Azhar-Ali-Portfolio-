@@ -338,70 +338,181 @@ h1.hero-name .highlight {
 .stat-label { font-size: 0.78rem; color: var(--text3); font-weight: 500; margin-top: 0.2rem; }
 .stat-divider { width: 1px; height: 48px; background: var(--border2); align-self: center; }
 
-/* Hero right card */
-.hero-card {
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-radius: var(--radius-xl);
-  padding: 2.5rem;
-  box-shadow: var(--card-shadow);
-  animation: fadeSlide 0.7s 0.35s both;
-  position: relative; overflow: hidden;
-  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
-}
-.hero-card::before {
-  content: '';
-  position: absolute; top: 0; left: 0; right: 0; height: 3px;
-  background: linear-gradient(90deg, var(--blue), var(--indigo), var(--teal));
-}
-
-/* avatar */
-.avatar-wrap {
-  display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.75rem;
-}
-.avatar {
-  width: 72px; height: 72px; border-radius: var(--radius);
-  background: linear-gradient(135deg, var(--blue), var(--indigo));
+/* ═══════════════════════════════════════════════
+   HERO VISUAL — Animated Orb + Floating Cards
+═══════════════════════════════════════════════ */
+.hero-visual {
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--ff-head); font-size: 1.8rem; font-weight: 900;
-  color: #fff; font-style: italic;
-  flex-shrink: 0;
-  box-shadow: 0 4px 16px var(--glow);
+  position: relative;
+  width: 100%; min-height: 480px;
+  animation: fadeSlide 0.8s 0.4s both;
 }
-.avatar-info .name { font-weight: 800; font-size: 1.05rem; color: var(--text); letter-spacing: -0.02em; }
-.avatar-info .role { font-size: 0.82rem; color: var(--text3); font-weight: 500; margin-top: 0.1rem; }
-.avatar-info .loc { font-size: 0.76rem; color: var(--text4); margin-top: 0.25rem; display: flex; align-items: center; gap: 0.3rem; }
 
-/* skill bars */
-.skill-bars { display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.75rem; }
-.sb-item { }
-.sb-header { display: flex; justify-content: space-between; margin-bottom: 0.4rem; }
-.sb-name { font-size: 0.8rem; font-weight: 600; color: var(--text2); }
-.sb-pct { font-family: var(--ff-mono); font-size: 0.75rem; color: var(--accent); font-weight: 500; }
-.sb-track {
-  height: 6px; background: var(--bg3); border-radius: 100px; overflow: hidden;
+/* ── Central spinning orb ── */
+.orb-wrap {
+  position: relative; width: 260px; height: 260px;
+  flex-shrink: 0;
+}
+
+/* outermost slow spin ring */
+.orb-ring {
+  position: absolute; inset: -24px; border-radius: 50%;
+  border: 1.5px dashed var(--border2);
+  animation: orb-spin 22s linear infinite;
+}
+.orb-ring::before {
+  content: '';
+  position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 12px var(--blue), 0 0 24px var(--blue);
+}
+
+/* middle orbit ring */
+.orb-ring2 {
+  position: absolute; inset: -52px; border-radius: 50%;
+  border: 1px solid var(--border);
+  animation: orb-spin 35s linear infinite reverse;
+}
+.orb-ring2::before {
+  content: '';
+  position: absolute; bottom: -5px; right: 20px;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--indigo);
+  box-shadow: 0 0 10px var(--indigo), 0 0 20px var(--indigo);
+}
+
+/* outer orbit ring */
+.orb-ring3 {
+  position: absolute; inset: -80px; border-radius: 50%;
+  border: 1px solid rgba(37,99,235,0.08);
+  animation: orb-spin 50s linear infinite;
+}
+.orb-ring3::before {
+  content: '';
+  position: absolute; top: 30%; left: -5px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 8px var(--teal), 0 0 16px var(--teal);
+}
+
+@keyframes orb-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* conic gradient spinning border */
+.orb-border-spin {
+  position: absolute; inset: -3px; border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    var(--blue), var(--indigo), var(--teal), var(--emerald), var(--blue)
+  );
+  animation: orb-spin 4s linear infinite;
+  z-index: 0;
+}
+/* mask to create border effect */
+.orb-border-spin::after {
+  content: ''; position: absolute; inset: 3px;
+  border-radius: 50%; background: var(--bg);
   transition: background 0.4s;
 }
-.sb-fill {
-  height: 100%; border-radius: 100px;
-  background: linear-gradient(90deg, var(--blue), var(--indigo));
-  width: 0%; transition: width 1.2s var(--ease-out);
-}
-.sb-fill.teal { background: linear-gradient(90deg, var(--teal), var(--emerald)); }
-.sb-fill.amber { background: linear-gradient(90deg, var(--amber), var(--rose)); }
 
-/* card tools row */
-.card-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.tool-chip {
-  display: inline-flex; align-items: center; gap: 0.35rem;
-  font-size: 0.75rem; font-weight: 600;
-  padding: 0.3rem 0.7rem; border-radius: var(--radius-sm);
-  background: var(--bg2); border: 1px solid var(--border);
-  color: var(--text2);
-  transition: background 0.4s, border-color 0.4s, transform 0.2s;
+/* inner orb */
+.orb-inner {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: linear-gradient(145deg, var(--blue) 0%, var(--indigo) 60%, var(--teal) 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  z-index: 1;
+  box-shadow:
+    0 0 40px rgba(37,99,235,0.35),
+    0 0 80px rgba(37,99,235,0.15),
+    inset 0 1px 0 rgba(255,255,255,0.2);
 }
-.tool-chip:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); }
-.tool-chip .dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.orb-initials {
+  font-family: var(--ff-head); font-size: 3.8rem; font-weight: 900;
+  font-style: italic; color: #fff; line-height: 1;
+  letter-spacing: -0.04em;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+}
+.orb-label {
+  font-family: var(--ff-mono); font-size: 0.6rem; font-weight: 500;
+  color: rgba(255,255,255,0.75); letter-spacing: 0.14em;
+  text-transform: uppercase; margin-top: 0.4rem;
+}
+
+/* orb pulse rings */
+.orb-pulse {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 2px solid rgba(37,99,235,0.3);
+  animation: orb-pulse 3s ease-out infinite;
+}
+.orb-pulse:nth-child(2) { animation-delay: 1s; }
+.orb-pulse:nth-child(3) { animation-delay: 2s; }
+@keyframes orb-pulse {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* ── Floating badge cards ── */
+.float-badge {
+  position: absolute;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 0.7rem 1.1rem;
+  display: flex; align-items: center; gap: 0.65rem;
+  box-shadow: var(--card-shadow);
+  white-space: nowrap;
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
+  z-index: 10;
+}
+.fb-icon {
+  width: 34px; height: 34px; border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+}
+.fb-label { font-family: var(--ff-mono); font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text4); }
+.fb-value { font-size: 0.85rem; font-weight: 700; color: var(--text); line-height: 1.2; }
+
+/* positions */
+.fb-1 {
+  top: 0px; right: -20px;
+  animation: float1 5s ease-in-out infinite;
+}
+.fb-2 {
+  bottom: 20px; left: -30px;
+  animation: float2 6s ease-in-out infinite;
+}
+.fb-3 {
+  top: 50%; right: -40px;
+  transform: translateY(-50%);
+  animation: float3 4.5s ease-in-out infinite;
+}
+.fb-4 {
+  top: 55%; left: -40px;
+  animation: float4 7s ease-in-out 1s infinite;
+}
+.fb-5 {
+  bottom: -10px; right: 10px;
+  animation: float1 5.5s ease-in-out 2s infinite;
+}
+
+@keyframes float1 { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-10px)} }
+@keyframes float2 { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-8px)} }
+@keyframes float3 { 0%,100%{transform:translateY(-50%)} 50%{transform:translateY(calc(-50% - 10px))} }
+@keyframes float4 { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-12px)} }
+
+/* live dot */
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--emerald);
+  box-shadow: 0 0 0 0 rgba(16,185,129,0.4);
+  animation: live-ping 1.8s infinite;
+  flex-shrink: 0;
+}
+@keyframes live-ping {
+  0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
+  70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+  100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+}
 
 @keyframes fadeSlide { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
 
@@ -755,7 +866,7 @@ footer {
 @media (max-width: 1024px) {
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
-  .hero-card { max-width: 520px; }
+  .hero-visual { min-height: 420px; }
   .exp-item { grid-template-columns: 160px 1fr; }
 }
 
@@ -768,7 +879,7 @@ footer {
   .hero-desc { margin-left: auto; margin-right: auto; }
   .hero-btns { justify-content: center; }
   .hero-stats { justify-content: center; }
-  .hero-card { display: none; }
+  .hero-right { display: none; }
 
   section { padding: 4.5rem 1.5rem; }
   .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
@@ -873,44 +984,70 @@ footer {
     </div>
 
     <div class="hero-right">
-      <div class="hero-card">
-        <div class="avatar-wrap">
-          <div class="avatar">AA</div>
-          <div class="avatar-info">
-            <div class="name">Azhar Ali</div>
-            <div class="role">Data Analyst · Power BI Expert</div>
-            <div class="loc">📍 Islamabad, Pakistan</div>
+      <div class="hero-visual">
+
+        <!-- Orbit rings -->
+        <div class="orb-ring3"></div>
+        <div class="orb-ring2"></div>
+        <div class="orb-ring"></div>
+
+        <!-- Central orb -->
+        <div class="orb-wrap">
+          <div class="orb-pulse"></div>
+          <div class="orb-pulse"></div>
+          <div class="orb-pulse"></div>
+          <div class="orb-border-spin"></div>
+          <div class="orb-inner">
+            <div class="orb-initials">AA</div>
+            <div class="orb-label">Data Analyst</div>
           </div>
         </div>
 
-        <div class="skill-bars">
-          <div class="sb-item">
-            <div class="sb-header"><span class="sb-name">Power BI &amp; Data Viz</span><span class="sb-pct">92%</span></div>
-            <div class="sb-track"><div class="sb-fill" data-w="92"></div></div>
-          </div>
-          <div class="sb-item">
-            <div class="sb-header"><span class="sb-name">Advanced Excel &amp; SQL</span><span class="sb-pct">95%</span></div>
-            <div class="sb-track"><div class="sb-fill" data-w="95"></div></div>
-          </div>
-          <div class="sb-item">
-            <div class="sb-header"><span class="sb-name">Python (Pandas / NumPy)</span><span class="sb-pct">78%</span></div>
-            <div class="sb-track"><div class="sb-fill teal" data-w="78"></div></div>
-          </div>
-          <div class="sb-item">
-            <div class="sb-header"><span class="sb-name">Microsoft Azure</span><span class="sb-pct">72%</span></div>
-            <div class="sb-track"><div class="sb-fill amber" data-w="72"></div></div>
+        <!-- Floating badge 1 — Open to Work -->
+        <div class="float-badge fb-1">
+          <div class="live-dot"></div>
+          <div>
+            <div class="fb-label">Status</div>
+            <div class="fb-value">Open to Work</div>
           </div>
         </div>
 
-        <div class="card-tools">
-          <span class="tool-chip"><span class="dot" style="background:#f2c94c"></span>Excel</span>
-          <span class="tool-chip"><span class="dot" style="background:#f2c311"></span>Power BI</span>
-          <span class="tool-chip"><span class="dot" style="background:#3178c6"></span>SQL</span>
-          <span class="tool-chip"><span class="dot" style="background:#3776ab"></span>Python</span>
-          <span class="tool-chip"><span class="dot" style="background:#0089d6"></span>Azure</span>
-          <span class="tool-chip"><span class="dot" style="background:#f24e1e"></span>Figma</span>
-          <span class="tool-chip"><span class="dot" style="background:#0052cc"></span>Jira</span>
+        <!-- Floating badge 2 — Power BI -->
+        <div class="float-badge fb-2">
+          <div class="fb-icon" style="background:rgba(245,158,11,0.12)">📊</div>
+          <div>
+            <div class="fb-label">Expertise</div>
+            <div class="fb-value">Power BI Expert</div>
+          </div>
         </div>
+
+        <!-- Floating badge 3 — Experience -->
+        <div class="float-badge fb-3">
+          <div class="fb-icon" style="background:rgba(37,99,235,0.1)">🏆</div>
+          <div>
+            <div class="fb-label">Experience</div>
+            <div class="fb-value">3+ Years</div>
+          </div>
+        </div>
+
+        <!-- Floating badge 4 — Clients -->
+        <div class="float-badge fb-4">
+          <div class="fb-icon" style="background:rgba(13,148,136,0.1)">🔍</div>
+          <div>
+            <div class="fb-label">Clients Screened</div>
+            <div class="fb-value">1,500+</div>
+          </div>
+        </div>
+
+        <!-- Floating badge 5 — Location -->
+        <div class="float-badge fb-5">
+          <div class="fb-icon" style="background:rgba(99,102,241,0.1)">📍</div>
+          <div>
+            <div class="fb-label">Location</div>
+            <div class="fb-value">Islamabad, PK</div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
@@ -1398,6 +1535,7 @@ function setTheme(t) {
   html.setAttribute('data-theme', t);
   localStorage.setItem('aa-theme', t);
   themeIcon.textContent = t === 'light' ? '☀️' : '🌙';
+  syncOrbBg();
 }
 // default light
 const saved = localStorage.getItem('aa-theme') || 'light';
@@ -1431,19 +1569,13 @@ document.querySelectorAll('.reveal, .exp-item, .skill-group, .project-card').for
   io.observe(el);
 });
 
-/* ── Skill bar animation ── */
-const barIO = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.querySelectorAll('.sb-fill').forEach(bar => {
-        bar.style.width = bar.dataset.w + '%';
-      });
-      barIO.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.3 });
-const heroCard = document.querySelector('.hero-card');
-if (heroCard) barIO.observe(heroCard);
+/* orb-border bg sync with theme */
+function syncOrbBg() {
+  const theme = html.getAttribute('data-theme');
+  const bg = theme === 'light' ? '#f0f4ff' : '#080c14';
+  document.documentElement.style.setProperty('--orb-bg', bg);
+}
+syncOrbBg();
 
 /* ── Active nav ── */
 const sections = document.querySelectorAll('section[id]');
