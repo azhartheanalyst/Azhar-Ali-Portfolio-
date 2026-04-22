@@ -241,9 +241,15 @@ a { color: inherit; text-decoration: none; }
 
 .hero-inner {
   max-width: 1200px; margin: 0 auto;
-  display: grid; grid-template-columns: 1fr 480px;
-  gap: 4rem; align-items: center;
+  display: grid; grid-template-columns: 1fr 520px;
+  gap: 5rem; align-items: center;
   position: relative; z-index: 1;
+}
+
+/* ── Hero left: CENTERED ── */
+.hero-left {
+  display: flex; flex-direction: column;
+  align-items: center; text-align: center;
 }
 
 .hero-eyebrow {
@@ -268,8 +274,9 @@ h1.hero-name {
   line-height: 0.95;
   letter-spacing: -0.04em;
   color: var(--text);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.6rem;
   animation: fadeSlide 0.7s 0.2s both;
+  text-align: center;
 }
 h1.hero-name .highlight {
   font-style: italic;
@@ -282,23 +289,25 @@ h1.hero-name .highlight {
 @keyframes gradMove { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
 
 .hero-title-sub {
-  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-size: clamp(1rem, 2vw, 1.2rem);
   font-weight: 500; color: var(--text2);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.2rem;
   animation: fadeSlide 0.7s 0.3s both;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.01em; text-align: center;
 }
 .hero-title-sub strong { color: var(--accent); font-weight: 700; }
 
 .hero-desc {
-  font-size: 1rem; line-height: 1.8; color: var(--text3);
-  max-width: 540px; margin-bottom: 2.5rem;
+  font-size: 0.975rem; line-height: 1.8; color: var(--text3);
+  max-width: 480px; margin-bottom: 2rem;
   animation: fadeSlide 0.7s 0.4s both;
+  text-align: center;
 }
 
 .hero-btns {
   display: flex; gap: 1rem; flex-wrap: wrap;
-  margin-bottom: 3rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
   animation: fadeSlide 0.7s 0.5s both;
 }
 .btn-primary {
@@ -321,196 +330,275 @@ h1.hero-name .highlight {
 }
 .btn-outline:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: var(--card-hover); }
 
-/* Hero stats row */
+/* Hero stats row — centered */
 .hero-stats {
-  display: flex; gap: 2.5rem; flex-wrap: wrap;
+  display: flex; gap: 0; flex-wrap: wrap;
+  justify-content: center;
   animation: fadeSlide 0.7s 0.6s both;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden;
+  box-shadow: var(--card-shadow); width: 100%; max-width: 420px;
+  transition: background 0.4s, border-color 0.4s;
 }
-.stat-item { }
+.stat-item {
+  flex: 1; padding: 1.2rem 1rem; text-align: center;
+  border-right: 1px solid var(--border);
+  transition: border-color 0.4s;
+}
+.stat-item:last-child { border-right: none; }
 .stat-num {
   font-family: var(--ff-head);
-  font-size: 2.2rem; font-weight: 900; line-height: 1;
+  font-size: 1.9rem; font-weight: 900; line-height: 1;
   letter-spacing: -0.04em;
   background: linear-gradient(135deg, var(--blue), var(--indigo));
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
   background-clip: text;
 }
-.stat-label { font-size: 0.78rem; color: var(--text3); font-weight: 500; margin-top: 0.2rem; }
-.stat-divider { width: 1px; height: 48px; background: var(--border2); align-self: center; }
+.stat-label { font-size: 0.72rem; color: var(--text3); font-weight: 500; margin-top: 0.3rem; }
+.stat-divider { display: none; }
 
 /* ═══════════════════════════════════════════════
-   HERO VISUAL — Animated Orb + Floating Cards
+   HERO VISUAL — Stunning Orb + Perfectly Aligned Badges
 ═══════════════════════════════════════════════ */
 .hero-visual {
   display: flex; align-items: center; justify-content: center;
   position: relative;
-  width: 100%; min-height: 480px;
+  width: 100%;
+  height: 520px;
   animation: fadeSlide 0.8s 0.4s both;
 }
 
-/* ── Central spinning orb ── */
-.orb-wrap {
-  position: relative; width: 260px; height: 260px;
-  flex-shrink: 0;
+/* ── Atmosphere glow layers ── */
+.orb-atmosphere {
+  position: absolute; border-radius: 50%; pointer-events: none;
 }
+.atm1 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, rgba(37,99,235,0.12) 0%, transparent 70%);
+  animation: atm-pulse 4s ease-in-out infinite;
+}
+.atm2 {
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+  animation: atm-pulse 4s ease-in-out infinite 1.3s;
+}
+.atm3 {
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(13,148,136,0.18) 0%, transparent 70%);
+  animation: atm-pulse 4s ease-in-out infinite 2.6s;
+}
+@keyframes atm-pulse { 0%,100%{transform:scale(1);opacity:0.7} 50%{transform:scale(1.12);opacity:1} }
 
-/* outermost slow spin ring */
-.orb-ring {
-  position: absolute; inset: -24px; border-radius: 50%;
-  border: 1.5px dashed var(--border2);
-  animation: orb-spin 22s linear infinite;
+/* ── Orbit rings (all centered absolutely) ── */
+.orb-orbit {
+  position: absolute; border-radius: 50%;
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  pointer-events: none;
 }
-.orb-ring::before {
+.orbit-1 {
+  width: 340px; height: 340px;
+  border: 1.5px dashed rgba(37,99,235,0.25);
+  animation: orb-spin 20s linear infinite;
+}
+.orbit-1::before {
   content: '';
-  position: absolute; top: -5px; left: 50%; transform: translateX(-50%);
+  position: absolute; top: -6px; left: 50%; margin-left: -5px;
   width: 10px; height: 10px; border-radius: 50%;
   background: var(--blue);
-  box-shadow: 0 0 12px var(--blue), 0 0 24px var(--blue);
+  box-shadow: 0 0 12px var(--blue), 0 0 24px rgba(37,99,235,0.5);
 }
-
-/* middle orbit ring */
-.orb-ring2 {
-  position: absolute; inset: -52px; border-radius: 50%;
-  border: 1px solid var(--border);
-  animation: orb-spin 35s linear infinite reverse;
+.orbit-2 {
+  width: 430px; height: 430px;
+  border: 1px solid rgba(99,102,241,0.18);
+  animation: orb-spin 32s linear infinite reverse;
 }
-.orb-ring2::before {
+.orbit-2::before {
   content: '';
-  position: absolute; bottom: -5px; right: 20px;
+  position: absolute; bottom: -5px; right: 30px;
   width: 8px; height: 8px; border-radius: 50%;
   background: var(--indigo);
-  box-shadow: 0 0 10px var(--indigo), 0 0 20px var(--indigo);
+  box-shadow: 0 0 10px var(--indigo), 0 0 20px rgba(99,102,241,0.5);
 }
-
-/* outer orbit ring */
-.orb-ring3 {
-  position: absolute; inset: -80px; border-radius: 50%;
-  border: 1px solid rgba(37,99,235,0.08);
-  animation: orb-spin 50s linear infinite;
+.orbit-3 {
+  width: 500px; height: 500px;
+  border: 1px solid rgba(13,148,136,0.12);
+  animation: orb-spin 48s linear infinite;
 }
-.orb-ring3::before {
+.orbit-3::before {
   content: '';
-  position: absolute; top: 30%; left: -5px;
+  position: absolute; top: 35%; left: -5px;
   width: 6px; height: 6px; border-radius: 50%;
   background: var(--teal);
-  box-shadow: 0 0 8px var(--teal), 0 0 16px var(--teal);
+  box-shadow: 0 0 8px var(--teal), 0 0 16px rgba(13,148,136,0.5);
+}
+@keyframes orb-spin { from{transform:translate(-50%,-50%) rotate(0deg)} to{transform:translate(-50%,-50%) rotate(360deg)} }
+
+/* ── Central orb ── */
+.orb-wrap {
+  position: absolute;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 190px; height: 190px;
+  flex-shrink: 0; z-index: 5;
 }
 
-@keyframes orb-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-/* conic gradient spinning border */
+/* spinning conic border */
 .orb-border-spin {
-  position: absolute; inset: -3px; border-radius: 50%;
-  background: conic-gradient(
-    from 0deg,
-    var(--blue), var(--indigo), var(--teal), var(--emerald), var(--blue)
-  );
-  animation: orb-spin 4s linear infinite;
+  position: absolute; inset: -4px; border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--blue), var(--indigo), var(--teal), var(--emerald), var(--amber), var(--blue));
+  animation: orb-spin-center 3s linear infinite;
   z-index: 0;
 }
-/* mask to create border effect */
 .orb-border-spin::after {
-  content: ''; position: absolute; inset: 3px;
+  content: ''; position: absolute; inset: 4px;
   border-radius: 50%; background: var(--bg);
   transition: background 0.4s;
 }
+@keyframes orb-spin-center { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
 
-/* inner orb */
+/* pulse rings */
+.orb-pulse {
+  position: absolute; inset: -8px; border-radius: 50%;
+  border: 1.5px solid rgba(37,99,235,0.25);
+  animation: orb-pulse-anim 3.5s ease-out infinite;
+}
+.orb-pulse:nth-child(2) { animation-delay: 1.16s; }
+.orb-pulse:nth-child(3) { animation-delay: 2.33s; }
+@keyframes orb-pulse-anim {
+  0%   { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+/* inner sphere */
 .orb-inner {
   position: absolute; inset: 0; border-radius: 50%;
-  background: linear-gradient(145deg, var(--blue) 0%, var(--indigo) 60%, var(--teal) 100%);
+  background: linear-gradient(135deg, #1d4ed8 0%, var(--indigo) 55%, var(--teal) 100%);
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  z-index: 1;
+  z-index: 2;
   box-shadow:
-    0 0 40px rgba(37,99,235,0.35),
-    0 0 80px rgba(37,99,235,0.15),
-    inset 0 1px 0 rgba(255,255,255,0.2);
+    0 0 0 1px rgba(255,255,255,0.15) inset,
+    0 4px 30px rgba(37,99,235,0.5),
+    0 8px 60px rgba(37,99,235,0.25),
+    0 0 100px rgba(99,102,241,0.15);
+}
+.orb-inner::before {
+  content: '';
+  position: absolute; top: 12%; left: 20%; right: 40%; height: 28%;
+  background: rgba(255,255,255,0.18);
+  border-radius: 50%;
+  filter: blur(6px);
+  transform: rotate(-20deg);
 }
 .orb-initials {
-  font-family: var(--ff-head); font-size: 3.8rem; font-weight: 900;
+  font-family: var(--ff-head); font-size: 3.2rem; font-weight: 900;
   font-style: italic; color: #fff; line-height: 1;
   letter-spacing: -0.04em;
-  text-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  text-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  position: relative; z-index: 1;
 }
 .orb-label {
-  font-family: var(--ff-mono); font-size: 0.6rem; font-weight: 500;
-  color: rgba(255,255,255,0.75); letter-spacing: 0.14em;
-  text-transform: uppercase; margin-top: 0.4rem;
+  font-family: var(--ff-mono); font-size: 0.55rem; font-weight: 500;
+  color: rgba(255,255,255,0.7); letter-spacing: 0.16em;
+  text-transform: uppercase; margin-top: 0.35rem;
+  position: relative; z-index: 1;
 }
 
-/* orb pulse rings */
-.orb-pulse {
-  position: absolute; inset: 0; border-radius: 50%;
-  border: 2px solid rgba(37,99,235,0.3);
-  animation: orb-pulse 3s ease-out infinite;
-}
-.orb-pulse:nth-child(2) { animation-delay: 1s; }
-.orb-pulse:nth-child(3) { animation-delay: 2s; }
-@keyframes orb-pulse {
-  0% { transform: scale(1); opacity: 0.6; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
-
-/* ── Floating badge cards ── */
+/* ── Floating badge cards — SYMMETRIC PLACEMENT ── */
 .float-badge {
   position: absolute;
   background: var(--surface);
   border: 1px solid var(--border2);
   border-radius: var(--radius);
-  padding: 0.7rem 1.1rem;
-  display: flex; align-items: center; gap: 0.65rem;
-  box-shadow: var(--card-shadow);
+  padding: 0.65rem 1rem;
+  display: flex; align-items: center; gap: 0.6rem;
+  box-shadow:
+    var(--card-shadow),
+    0 0 0 1px rgba(255,255,255,0.5) inset;
   white-space: nowrap;
-  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s;
-  z-index: 10;
+  transition: background 0.4s, border-color 0.4s, box-shadow 0.4s, transform 0.3s var(--ease-spring);
+  z-index: 20;
+  backdrop-filter: blur(8px);
+}
+.float-badge:hover {
+  transform: scale(1.05) !important;
+  box-shadow: var(--card-hover), 0 0 0 1px rgba(255,255,255,0.5) inset;
+  border-color: var(--accent);
 }
 .fb-icon {
-  width: 34px; height: 34px; border-radius: var(--radius-sm);
+  width: 32px; height: 32px; border-radius: var(--radius-sm);
   display: flex; align-items: center; justify-content: center;
-  font-size: 1rem; flex-shrink: 0;
+  font-size: 0.95rem; flex-shrink: 0;
 }
-.fb-label { font-family: var(--ff-mono); font-size: 0.62rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text4); }
-.fb-value { font-size: 0.85rem; font-weight: 700; color: var(--text); line-height: 1.2; }
+.fb-label { font-family: var(--ff-mono); font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text4); line-height: 1; }
+.fb-value { font-size: 0.82rem; font-weight: 700; color: var(--text); line-height: 1.3; margin-top: 0.1rem; }
 
-/* positions */
+/* ── SYMMETRICAL POSITIONS ──
+   orb center = 50%, 50%
+   badges arranged in a cross/clock pattern around the orb
+*/
+
+/* TOP CENTER — Open to Work */
 .fb-1 {
-  top: 0px; right: -20px;
-  animation: float1 5s ease-in-out infinite;
+  top: 16px;
+  left: 50%; transform: translateX(-50%);
+  animation: fb-float-top 5s ease-in-out infinite;
 }
-.fb-2 {
-  bottom: 20px; left: -30px;
-  animation: float2 6s ease-in-out infinite;
-}
-.fb-3 {
-  top: 50%; right: -40px;
-  transform: translateY(-50%);
-  animation: float3 4.5s ease-in-out infinite;
-}
-.fb-4 {
-  top: 55%; left: -40px;
-  animation: float4 7s ease-in-out 1s infinite;
-}
-.fb-5 {
-  bottom: -10px; right: 10px;
-  animation: float1 5.5s ease-in-out 2s infinite;
+@keyframes fb-float-top {
+  0%,100% { transform: translateX(-50%) translateY(0px); }
+  50%      { transform: translateX(-50%) translateY(-10px); }
 }
 
-@keyframes float1 { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-10px)} }
-@keyframes float2 { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-8px)} }
-@keyframes float3 { 0%,100%{transform:translateY(-50%)} 50%{transform:translateY(calc(-50% - 10px))} }
-@keyframes float4 { 0%,100%{transform:translateY(0px)} 50%{transform:translateY(-12px)} }
+/* RIGHT CENTER — Power BI Expert */
+.fb-2 {
+  top: 50%; right: 0px;
+  transform: translateY(-50%);
+  animation: fb-float-right 6s ease-in-out infinite;
+}
+@keyframes fb-float-right {
+  0%,100% { transform: translateY(-50%) translateX(0px); }
+  50%      { transform: translateY(-50%) translateX(8px); }
+}
+
+/* BOTTOM CENTER — 1500+ Clients */
+.fb-3 {
+  bottom: 16px;
+  left: 50%; transform: translateX(-50%);
+  animation: fb-float-bottom 5.5s ease-in-out infinite;
+}
+@keyframes fb-float-bottom {
+  0%,100% { transform: translateX(-50%) translateY(0px); }
+  50%      { transform: translateX(-50%) translateY(10px); }
+}
+
+/* LEFT CENTER — Experience */
+.fb-4 {
+  top: 50%; left: 0px;
+  transform: translateY(-50%);
+  animation: fb-float-left 4.5s ease-in-out infinite;
+}
+@keyframes fb-float-left {
+  0%,100% { transform: translateY(-50%) translateX(0px); }
+  50%      { transform: translateY(-50%) translateX(-8px); }
+}
+
+/* TOP-RIGHT CORNER — Location */
+.fb-5 {
+  top: 80px; right: 10px;
+  animation: fb-float-tr 7s ease-in-out 1s infinite;
+}
+@keyframes fb-float-tr {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-9px); }
+}
 
 /* live dot */
 .live-dot {
   width: 8px; height: 8px; border-radius: 50%;
-  background: var(--emerald);
-  box-shadow: 0 0 0 0 rgba(16,185,129,0.4);
+  background: var(--emerald); flex-shrink: 0;
   animation: live-ping 1.8s infinite;
-  flex-shrink: 0;
 }
 @keyframes live-ping {
-  0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.5); }
-  70% { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
+  0%   { box-shadow: 0 0 0 0 rgba(16,185,129,0.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(16,185,129,0); }
   100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
 }
 
@@ -866,7 +954,10 @@ footer {
 @media (max-width: 1024px) {
   .projects-grid { grid-template-columns: repeat(2, 1fr); }
   .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
-  .hero-visual { min-height: 420px; }
+  .hero-visual { height: 420px; }
+  .orbit-3 { width: 380px; height: 380px; }
+  .orbit-2 { width: 310px; height: 310px; }
+  .orbit-1 { width: 250px; height: 250px; }
   .exp-item { grid-template-columns: 160px 1fr; }
 }
 
@@ -878,7 +969,7 @@ footer {
   h1.hero-name { font-size: clamp(2.8rem, 10vw, 4rem); }
   .hero-desc { margin-left: auto; margin-right: auto; }
   .hero-btns { justify-content: center; }
-  .hero-stats { justify-content: center; }
+  .hero-stats { max-width: 340px; margin: 0 auto; }
   .hero-right { display: none; }
 
   section { padding: 4.5rem 1.5rem; }
@@ -986,12 +1077,17 @@ footer {
     <div class="hero-right">
       <div class="hero-visual">
 
-        <!-- Orbit rings -->
-        <div class="orb-ring3"></div>
-        <div class="orb-ring2"></div>
-        <div class="orb-ring"></div>
+        <!-- Atmosphere glows -->
+        <div class="orb-atmosphere atm1"></div>
+        <div class="orb-atmosphere atm2"></div>
+        <div class="orb-atmosphere atm3"></div>
 
-        <!-- Central orb -->
+        <!-- Orbit rings — centered via CSS -->
+        <div class="orb-orbit orbit-3"></div>
+        <div class="orb-orbit orbit-2"></div>
+        <div class="orb-orbit orbit-1"></div>
+
+        <!-- Central orb — centered via CSS -->
         <div class="orb-wrap">
           <div class="orb-pulse"></div>
           <div class="orb-pulse"></div>
@@ -1003,7 +1099,7 @@ footer {
           </div>
         </div>
 
-        <!-- Floating badge 1 — Open to Work -->
+        <!-- TOP CENTER: Open to Work -->
         <div class="float-badge fb-1">
           <div class="live-dot"></div>
           <div>
@@ -1012,7 +1108,7 @@ footer {
           </div>
         </div>
 
-        <!-- Floating badge 2 — Power BI -->
+        <!-- RIGHT CENTER: Power BI Expert -->
         <div class="float-badge fb-2">
           <div class="fb-icon" style="background:rgba(245,158,11,0.12)">📊</div>
           <div>
@@ -1021,17 +1117,8 @@ footer {
           </div>
         </div>
 
-        <!-- Floating badge 3 — Experience -->
+        <!-- BOTTOM CENTER: Clients Screened -->
         <div class="float-badge fb-3">
-          <div class="fb-icon" style="background:rgba(37,99,235,0.1)">🏆</div>
-          <div>
-            <div class="fb-label">Experience</div>
-            <div class="fb-value">3+ Years</div>
-          </div>
-        </div>
-
-        <!-- Floating badge 4 — Clients -->
-        <div class="float-badge fb-4">
           <div class="fb-icon" style="background:rgba(13,148,136,0.1)">🔍</div>
           <div>
             <div class="fb-label">Clients Screened</div>
@@ -1039,7 +1126,16 @@ footer {
           </div>
         </div>
 
-        <!-- Floating badge 5 — Location -->
+        <!-- LEFT CENTER: Experience -->
+        <div class="float-badge fb-4">
+          <div class="fb-icon" style="background:rgba(37,99,235,0.1)">🏆</div>
+          <div>
+            <div class="fb-label">Experience</div>
+            <div class="fb-value">3+ Years</div>
+          </div>
+        </div>
+
+        <!-- TOP-RIGHT: Location -->
         <div class="float-badge fb-5">
           <div class="fb-icon" style="background:rgba(99,102,241,0.1)">📍</div>
           <div>
